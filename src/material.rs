@@ -71,6 +71,12 @@ pub struct Metallic {
     pub fuzz: f64,
 }
 
+impl Metallic {
+    pub fn new(albedo: Color, fuzz: f64) -> Self {
+        Self { albedo, fuzz }
+    }
+}
+
 impl Material for Metallic {
     fn scatter(&self, ray: &Ray, hit: &HitRecord) -> Option<Scattered> {
         let reflected = ray.dir.normalize().reflect(hit.normal);
@@ -87,6 +93,12 @@ impl Material for Metallic {
 #[derive(Clone)]
 pub struct Dielectric {
     pub refraction_idx: f64,
+}
+
+impl Dielectric {
+    pub fn new(refraction_idx: f64) -> Self {
+        Self { refraction_idx }
+    }
 }
 
 impl Material for Dielectric {
